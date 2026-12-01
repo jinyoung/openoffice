@@ -958,6 +958,49 @@ html.genoffice-popover-open .ribbon-tabs {
   tab-size: 2;
 }
 
+/* ---- narrow windows: a phone, or the editor framed in a narrow panel ----
+ * The page's 72px sides suit the desktop canvas; on a 390px phone they left
+ * about 246px for text. The renderer's viewport is the editor's own width (a
+ * frame's width when embedded), so these follow it. Print, PDF and image
+ * export build their own document (export/printHtml.ts) and keep their margins. */
+@media (max-width: 900px) {
+  .doc-page {
+    padding: 32px 36px 120px;
+  }
+
+  .source-head {
+    padding: 10px 36px 6px;
+  }
+
+  .source-textarea {
+    padding: 4px 36px 120px;
+  }
+}
+
+/* phone width: the page is the whole screen, so no paper edge and small sides */
+@media (max-width: 640px) {
+  .doc-page {
+    padding: 20px 16px 120px;
+    box-shadow: none;
+  }
+
+  .source-head {
+    padding: 10px 16px 6px;
+  }
+
+  .source-textarea {
+    padding: 4px 16px 120px;
+  }
+
+  /* The block gutter sits 52px left of the block (blockDragHandle.ts), clamped
+   * to the page edge: with 16px sides it lands on the first characters, and a
+   * tap's mouse events show it there. The plugin sets display inline, so hide
+   * it with visibility, which also stops it taking taps. */
+  .md-block-gutter {
+    visibility: hidden;
+  }
+}
+
 /* ---- editor drop cursor / node selection ---- */
 
 .doc-editor .ProseMirror-selectednode {
